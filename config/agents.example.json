@@ -1,0 +1,63 @@
+{
+  "agents": {
+    "codex": {
+      "cli": "codex",
+      "mode": "native-output",
+      "health_model": "MODEL_NAME",
+      "command": [
+        "codex",
+        "exec",
+        "-m",
+        "{model}",
+        "-c",
+        "model_reasoning_effort=\"{effort}\"",
+        "-s",
+        "{sandbox}",
+        "-C",
+        "{workdir}",
+        "-o",
+        "{result}",
+        "{prompt}"
+      ]
+    },
+    "kimi": {
+      "cli": "kimi",
+      "mode": "stdout",
+      "health_model": "MODEL_NAME",
+      "command": [
+        "kimi",
+        "--model",
+        "{model}",
+        "--prompt",
+        "{prompt}"
+      ]
+    },
+    "opencode": {
+      "cli": "opencode",
+      "mode": "stdout",
+      "health_model": "provider/MODEL_NAME",
+      "command": [
+        "opencode",
+        "run",
+        "-m",
+        "{model}",
+        "{prompt}"
+      ]
+    },
+    "custom-anthropic-endpoint": {
+      "cli": "custom-agent",
+      "mode": "stdout",
+      "health_model": "MODEL_NAME",
+      "baseURL": "${ANTHROPIC_BASE_URL}",
+      "apiKey": "${ANTHROPIC_API_KEY}",
+      "credential_note": "Read the base URL and API key from environment variables; do not write credentials into this file.",
+      "command": [
+        "custom-agent",
+        "--model",
+        "{model}",
+        "--prompt",
+        "{prompt}"
+      ]
+    }
+  }
+}
